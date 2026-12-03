@@ -1,0 +1,28 @@
+==========================================================================
+REPORTE DE ERRORES EN CONJUNTO TEST (150 imágenes)
+==========================================================================
+[Salto estrés ±2] FM-ED_10.jpg     | Real: FM-ED  | Predijo: FM-MD  ( 99.6%)
+[Salto estrés ±2] FM-ED_4.jpg      | Real: FM-ED  | Predijo: FM-MD  ( 95.7%)
+[Salto estrés ±2] FM-ED_5.jpg      | Real: FM-ED  | Predijo: FM-MD  ( 74.1%)
+[Salto estrés ±2] FM-ED_6.jpg      | Real: FM-ED  | Predijo: FM-MD  ( 96.4%)
+[Salto estrés ±2] FM-ED_7.jpg      | Real: FM-ED  | Predijo: FM-MD  ( 85.6%)
+[Salto estrés ±2] FM-ED_8.jpg      | Real: FM-ED  | Predijo: FM-MD  ( 97.3%)
+[Salto estrés ±2] FM-ED_9.jpg      | Real: FM-ED  | Predijo: FM-MD  ( 99.8%)
+[Adyacente ±1]    HF-ED_1.jpg      | Real: HF-ED  | Predijo: HF-SD  ( 91.6%)
+[Adyacente ±1]    HF-ED_2.jpg      | Real: HF-ED  | Predijo: HF-SD  ( 85.1%)
+[Adyacente ±1]    HF-ED_3.jpg      | Real: HF-ED  | Predijo: HF-SD  ( 94.3%)
+[Adyacente ±1]    HF-ED_4.jpg      | Real: HF-ED  | Predijo: HF-SD  ( 46.0%)
+[Salto estrés ±2] HF-ED_5.jpg      | Real: HF-ED  | Predijo: HF-MD  ( 41.7%)
+[Adyacente ±1]    HF-ED_6.jpg      | Real: HF-ED  | Predijo: HF-SD  ( 77.1%)
+[Adyacente ±1]    RJ-ED_5.jpg      | Real: RJ-ED  | Predijo: RJ-SD  ( 74.2%)
+[Adyacente ±1]    RJ-LD_10.jpg     | Real: RJ-LD  | Predijo: RJ-OM  ( 81.9%)
+[Adyacente ±1]    RJ-LD_2.jpg      | Real: RJ-LD  | Predijo: RJ-OM  ( 71.2%)
+[Adyacente ±1]    RJ-LD_7.jpg      | Real: RJ-LD  | Predijo: RJ-OM  ( 89.6%)
+[Adyacente ±1]    RJ-LD_8.jpg      | Real: RJ-LD  | Predijo: RJ-OM  ( 77.8%)
+[Adyacente ±1]    RJ-SD_10.jpg     | Real: RJ-SD  | Predijo: RJ-ED  ( 63.4%)
+[Adyacente ±1]    RJ-SD_9.jpg      | Real: RJ-SD  | Predijo: RJ-ED  ( 71.2%)
+--------------------------------------------------------------------------
+Total errores            : 20 / 150
+Errores de etapa (FM/HF/RJ): 0
+Errores estrés adyacente : 12
+==========================================================================

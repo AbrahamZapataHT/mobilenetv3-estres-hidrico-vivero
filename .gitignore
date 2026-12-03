@@ -1,0 +1,12 @@
+# Carpetas pesadas de datasets
+dataset/
+dataset_especies/
+
+# Archivos de pruebas iniciales descartadas
+modelo.pth
+matriz_confusion.png
+reporte_metricas.txt
+
+# Temporales de Python
+__pycache__/
+*.pyc

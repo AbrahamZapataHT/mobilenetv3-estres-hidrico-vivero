@@ -1,0 +1,7 @@
+pillow
+numpy
+scikit-learn
+grad-cam
+opencv-python-headless
+matplotlib
+seaborn
