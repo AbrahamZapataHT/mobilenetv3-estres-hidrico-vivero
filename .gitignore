@@ -6,7 +6,11 @@ dataset_especies/
 modelo.pth
 matriz_confusion.png
 reporte_metricas.txt
+train_mobilenet.py
+curvas_entrenamiento.png
+evaluar_modelo.py
 
 # Temporales de Python
 __pycache__/
 *.pyc
+
