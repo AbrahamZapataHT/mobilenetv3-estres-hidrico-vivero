@@ -10,8 +10,16 @@ import matplotlib.pyplot as plt
 
 # 1. Configuración general
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-ruta_modelo = "mejor_modelo_small_AdamW.pth"
+ruta_modelo = os.path.join("models", "mejor_modelo_small_AdamW.pth")
 ruta_test = "./dataset/test"
+
+# Rutas de salida (relativas a la raíz del repositorio)
+DIR_REPORTES = os.path.join("results", "reportes")
+DIR_FIGURAS = os.path.join("results", "figuras")
+os.makedirs(DIR_REPORTES, exist_ok=True)
+os.makedirs(DIR_FIGURAS, exist_ok=True)
+RUTA_REPORTE = os.path.join(DIR_REPORTES, "reporte_test_final.txt")
+RUTA_MATRIZ = os.path.join(DIR_FIGURAS, "matriz_confusion_test_15x15.png")
 
 # Transformaciones limpias (sin Data Augmentation para evaluación real)
 test_transforms = transforms.Compose([
@@ -82,7 +90,7 @@ reporte = classification_report(y_real, y_pred, target_names=clases, digits=4)
 print("REPORTE DE CLASIFICACIÓN POR CLASE:")
 print(reporte)
 
-with open("reporte_test_final.txt", "w", encoding="utf-8") as f:
+with open(RUTA_REPORTE, "w", encoding="utf-8") as f:
     f.write(f"Modelo: {ruta_modelo} | Peso: {peso_mb:.2f} MB | Accuracy Test: {acc_global:.2f}%\n")
     f.write(f"Latencia media: {latencia_media:.2f} ms ({fps:.1f} FPS)\n\n")
     f.write(reporte)
@@ -115,5 +123,5 @@ for i in range(cm.shape[0]):
                 fontsize=9)
 
 plt.tight_layout()
-plt.savefig("matriz_confusion_test_15x15.png", dpi=300)
-print("Archivos guardados: 'reporte_test_final.txt' y 'matriz_confusion_test_15x15.png'")
+plt.savefig(RUTA_MATRIZ, dpi=300)
+print(f"Archivos guardados: '{RUTA_REPORTE}' y '{RUTA_MATRIZ}'")

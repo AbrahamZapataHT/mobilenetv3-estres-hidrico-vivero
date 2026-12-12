@@ -25,7 +25,8 @@ clases = test_dataset.classes
 modelo = models.mobilenet_v3_small(weights=None)
 num_caracteristicas = modelo.classifier[3].in_features
 modelo.classifier[3] = nn.Linear(num_caracteristicas, len(clases))
-modelo.load_state_dict(torch.load("mejor_modelo_small_AdamW.pth", map_location=device))
+ruta_modelo = os.path.join("models", "mejor_modelo_small_AdamW.pth")
+modelo.load_state_dict(torch.load(ruta_modelo, map_location=device))
 modelo = modelo.to(device)
 modelo.eval()
 
@@ -86,6 +87,10 @@ lineas.extend([
 reporte = "\n".join(lineas)
 print("\n" + reporte + "\n")
 
-with open("reporte_errores_test.txt", "w", encoding="utf-8") as f:
+DIR_REPORTES = os.path.join("results", "reportes")
+os.makedirs(DIR_REPORTES, exist_ok=True)
+ruta_reporte = os.path.join(DIR_REPORTES, "reporte_errores_test.txt")
+
+with open(ruta_reporte, "w", encoding="utf-8") as f:
     f.write(reporte + "\n")
-print("Guardado en 'reporte_errores_test.txt'")
+print(f"Guardado en '{ruta_reporte}'")

@@ -2,5 +2,5 @@ __pycache__/
 *.pyc
 .git/
 .vscode/
-*.pth
+**/*.pth
 

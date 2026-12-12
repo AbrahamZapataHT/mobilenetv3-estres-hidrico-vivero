@@ -23,6 +23,19 @@ if len(subcarpetas) == 1:
     ruta_dataset = os.path.join(ruta_dataset, subcarpetas[0])
     print(f"Subcarpeta detectada automáticamente: {ruta_dataset}")
 
+# Rutas de salida (relativas a la raíz del repositorio)
+DIR_MODELOS = "models"
+DIR_REPORTES = os.path.join("results", "reportes")
+DIR_FIGURAS = os.path.join("results", "figuras")
+for carpeta in (DIR_MODELOS, DIR_REPORTES, DIR_FIGURAS):
+    os.makedirs(carpeta, exist_ok=True)
+
+RUTA_MODELO = os.path.join(DIR_MODELOS, "modelo_identificador_especies.pth")
+RUTA_CLASES = os.path.join(DIR_MODELOS, "clases_especies.json")
+RUTA_REPORTE = os.path.join(DIR_REPORTES, "reporte_identificador_especies.txt")
+RUTA_CURVAS = os.path.join(DIR_FIGURAS, "curvas_identificador_especies.png")
+RUTA_F1 = os.path.join(DIR_FIGURAS, "f1_por_especie.png")
+
 batch_size = 32  # Con ~15.000 imágenes, batch 32 acelera mucho el entrenamiento en RTX 5070 Ti
 epocas_warmup = 5
 epocas_finetune = 25
@@ -49,7 +62,7 @@ dataset_val_full = datasets.ImageFolder(root=ruta_dataset, transform=val_transfo
 clases = dataset_train_full.classes
 etiquetas = np.array([s[1] for s in dataset_train_full.samples])
 
-with open("clases_especies.json", "w", encoding="utf-8") as f:
+with open(RUTA_CLASES, "w", encoding="utf-8") as f:
     json.dump(clases, f, indent=2, ensure_ascii=False)
 
 # División estratificada 80% Train / 20% Val
@@ -168,8 +181,8 @@ for epoca in range(epocas_finetune):
             print(f"\n[!] Early stopping activado en época global {epoca_global}.")
             break
 
-torch.save(mejores_pesos, "modelo_identificador_especies.pth")
-print(f"\nModelo guardado: 'modelo_identificador_especies.pth' (Mejor Val Acc: {mejor_val_acc:.2f}%)")
+torch.save(mejores_pesos, RUTA_MODELO)
+print(f"\nModelo guardado: '{RUTA_MODELO}' (Mejor Val Acc: {mejor_val_acc:.2f}%)")
 
 # 5. Gráfico 1: Curvas de Entrenamiento Reales (Warm-up + Fine-Tuning)
 epocas_x = range(1, len(historial['train_loss']) + 1)
@@ -195,7 +208,7 @@ axes[1].grid(True, alpha=0.3)
 axes[1].legend()
 
 plt.tight_layout()
-plt.savefig('curvas_identificador_especies.png', dpi=300)
+plt.savefig(RUTA_CURVAS, dpi=300)
 plt.close()
 
 # 6. Evaluación final y Gráfico 2: F1-Score por especie (reemplazo legible de matriz 48x48)
@@ -223,7 +236,7 @@ resumen_header = (
 )
 
 print("\n" + resumen_header)
-with open("reporte_identificador_especies.txt", "w", encoding="utf-8") as f:
+with open(RUTA_REPORTE, "w", encoding="utf-8") as f:
     f.write(resumen_header + reporte)
 
 # Ordenar especies por F1-Score de menor a mayor para visualizar fácil
@@ -241,12 +254,9 @@ plt.xlim(0, 1.05)
 plt.grid(axis='x', alpha=0.3)
 plt.legend(loc='lower right')
 plt.tight_layout()
-plt.savefig('f1_por_especie.png', dpi=300)
+plt.savefig(RUTA_F1, dpi=300)
 plt.close()
 
 print("Archivos generados correctamente:")
-print(" - modelo_identificador_especies.pth")
-print(" - clases_especies.json")
-print(" - reporte_identificador_especies.txt")
-print(" - curvas_identificador_especies.png")
-print(" - f1_por_especie.png")
+for ruta in (RUTA_MODELO, RUTA_CLASES, RUTA_REPORTE, RUTA_CURVAS, RUTA_F1):
+    print(f" - {ruta}")

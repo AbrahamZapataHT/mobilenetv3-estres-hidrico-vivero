@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import torch
 import torch.nn as nn
@@ -10,8 +11,16 @@ import matplotlib.pyplot as plt
 
 # 1. Configuración y carga del dataset de prueba
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-ruta_modelo = "mejor_modelo_small_AdamW.pth"
+ruta_modelo = os.path.join("models", "mejor_modelo_small_AdamW.pth")
 ruta_test = "./dataset/test"
+
+# Rutas de salida (relativas a la raíz del repositorio)
+DIR_REPORTES = os.path.join("results", "reportes")
+DIR_FIGURAS = os.path.join("results", "figuras")
+os.makedirs(DIR_REPORTES, exist_ok=True)
+os.makedirs(DIR_FIGURAS, exist_ok=True)
+RUTA_REPORTE = os.path.join(DIR_REPORTES, "reporte_roc_auc.txt")
+RUTA_ROC = os.path.join(DIR_FIGURAS, "curvas_roc_test.png")
 
 test_transforms = transforms.Compose([
     transforms.Resize((224, 224)),
@@ -78,7 +87,7 @@ lineas.append("=======================================================")
 reporte_texto = "\n".join(lineas)
 print("\n" + reporte_texto + "\n")
 
-with open("reporte_roc_auc.txt", "w", encoding="utf-8") as f:
+with open(RUTA_REPORTE, "w", encoding="utf-8") as f:
     f.write(reporte_texto + "\n")
 
 # 6. Graficar Curvas ROC separadas por etapa fenológica (FM, HF, RJ)
@@ -113,5 +122,5 @@ for idx_ax, etapa in enumerate(etapas):
     ax.grid(alpha=0.3)
 
 plt.tight_layout(rect=[0, 0, 1, 0.93])
-plt.savefig("curvas_roc_test.png", dpi=300)
-print("Archivos guardados: 'reporte_roc_auc.txt' y 'curvas_roc_test.png'")
+plt.savefig(RUTA_ROC, dpi=300)
+print(f"Archivos guardados: '{RUTA_REPORTE}' y '{RUTA_ROC}'")

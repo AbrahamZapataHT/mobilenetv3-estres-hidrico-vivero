@@ -16,6 +16,10 @@ np.random.seed(SEED)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Ejecutando experimento K-Fold en: {device}\n")
 
+# Carpeta de salida de modelos (relativa a la raíz del repositorio)
+DIR_MODELOS = "models"
+os.makedirs(DIR_MODELOS, exist_ok=True)
+
 # Transformaciones
 train_transforms = transforms.Compose([
     transforms.Resize((256, 256)),
@@ -169,7 +173,7 @@ for arq, opt in experimentos:
 
         if acc > mejor_acc_global:
             mejor_acc_global = acc
-            torch.save(pesos, f"mejor_modelo_{arq}_{opt}.pth")
+            torch.save(pesos, os.path.join(DIR_MODELOS, f"mejor_modelo_{arq}_{opt}.pth"))
 
     tiempo_total = time.time() - inicio
     media_acc = np.mean(accs_pliegues) * 100

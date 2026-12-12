@@ -1,5 +1,5 @@
-Modelo: mejor_modelo_small_AdamW.pth | Peso: 5.98 MB | Accuracy Test: 86.67%
-Latencia media: 3.97 ms (251.6 FPS)
+Modelo: models/mejor_modelo_small_AdamW.pth | Peso: 5.98 MB | Accuracy Test: 86.67%
+Latencia media: 3.98 ms (251.1 FPS)
 
               precision    recall  f1-score   support
 

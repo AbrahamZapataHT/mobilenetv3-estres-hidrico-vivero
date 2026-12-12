@@ -22,7 +22,8 @@ clases = [
 modelo = models.mobilenet_v3_small(weights=None)
 num_caracteristicas = modelo.classifier[3].in_features
 modelo.classifier[3] = nn.Linear(num_caracteristicas, len(clases))
-modelo.load_state_dict(torch.load("mejor_modelo_small_AdamW.pth", map_location=device))
+ruta_modelo = os.path.join("models", "mejor_modelo_small_AdamW.pth")
+modelo.load_state_dict(torch.load(ruta_modelo, map_location=device))
 modelo = modelo.to(device)
 modelo.eval()
 
@@ -100,5 +101,8 @@ for fila, caso in enumerate(casos):
     axes[fila, 1].axis("off")
 
 plt.tight_layout(rect=[0, 0, 1, 0.94])
-plt.savefig("comparativa_gradcam_test.png", dpi=300)
-print("¡Listo! Figura comparativa guardada como 'comparativa_gradcam_test.png'")
+DIR_FIGURAS = os.path.join("results", "figuras")
+os.makedirs(DIR_FIGURAS, exist_ok=True)
+ruta_figura = os.path.join(DIR_FIGURAS, "comparativa_gradcam_test.png")
+plt.savefig(ruta_figura, dpi=300)
+print(f"¡Listo! Figura comparativa guardada como '{ruta_figura}'")
